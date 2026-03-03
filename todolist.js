@@ -2,15 +2,15 @@ var app = new Vue({
     el: "#app1",
     data: {
         Tasks: [
-            { text: "Learn Vue", id: Date.now() + Math.random(), completed: false },
-            { text: "Practice JS", id: Date.now() + Math.random(), completed: false },
-            { text: "Cutie", id: Date.now() + Math.random(), completed: false },
-            // { text: "Dear", id: Date.now() + Math.random(), completed: false },
-            // { text: "Blossome", id: Date.now() + Math.random(), completed: false },
-            { text: "Kubra", id: Date.now() + Math.random(), completed: false },
-            { text: "Princess", id: Date.now() + Math.random(), completed: false },
-            // {text: "Miss", id : Date.now() + Math.random() ,completed: false},
-            { text: "Rakshash", id: Date.now() + Math.random(), completed: true }
+            // { text: "Learn Vue", id: Date.now() + Math.random(), completed: false },
+            // { text: "Practice JS", id: Date.now() + Math.random(), completed: false },
+            // { text: "Cutie", id: Date.now() + Math.random(), completed: false },
+            // // { text: "Dear", id: Date.now() + Math.random(), completed: false },
+            // // { text: "Blossome", id: Date.now() + Math.random(), completed: false },
+            // { text: "Kubra", id: Date.now() + Math.random(), completed: false },
+            // { text: "Princess", id: Date.now() + Math.random(), completed: false },
+            // // {text: "Miss", id : Date.now() + Math.random() ,completed: false},
+            // { text: "Rakshash", id: Date.now() + Math.random(), completed: true }
         ],
         newTask: "",
         search: "",
@@ -90,3 +90,4 @@ var app = new Vue({
         }
     }
 })
+
