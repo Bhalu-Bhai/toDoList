@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>toDoList</title>
+    <link rel="stylesheet" href="todolost.css">
+    <script src="https://cdn.jsdelivr.net/npm/vue@2.7.16/dist/vue.js"></script>
+
+</head>
+
+<body>
+    <div id="app1" class="container">
+        <h1>Smart Task Manager</h1>
+        <div class="stats" :class="{
+       low: completionRate <= 30,
+       medium: completionRate > 30 && completionRate < 70,
+       high: completionRate >= 70
+     }">
+            <div>Total: {{ Tasks.length }}</div>
+            <div>Pending: {{ pendingCount }}</div>
+            <div>Completed: {{ completedCount }}</div>
+            <div>Completion: {{ completionRate }}%</div>
+        </div>
+        <div class="input-section">
+            <input type="text" v-model="newTask" @keyup.enter="addTask" placeholder="Enter Task">
+            <button @click="addTask" class="add-btn">ADD</button>
+
+            <input type="text" v-model="search" placeholder="Search Task" class="search-input">
+        </div>
+        <div class="filter-buttons">
+            <button @click="filterMode = 'all'" :class="{ active: filterMode === 'all'}">
+                All
+            </button>
+            <button @click="filterMode = 'pending'" :class="{ active: filterMode === 'pending' }">
+                Pending
+            </button>
+
+            <button @click="filterMode = 'completed'" :class="{ active: filterMode === 'completed' }">
+                Completed
+            </button>
+        </div>
+        <!-- <p>Current Filter: {{ filterMode }}</p> -->
+
+        <div class="section">
+            <h3> Total Tasks : {{filteredTasks.length}} </h3>
+            <transition-griup name="task" tag="ul">
+                <p v-if="filteredTasks.length === 0" class="empty">
+                    No Tasks Found
+                </p>
+                <ul v-else>
+                    <li v-for="task in filteredTasks" :key="task.id">
+                        <span :class="{done : task.completed}">
+                            {{ task.text }}
+                        </span>
+
+                        <div class="btn-group">
+                            <button @click="toggleTask(task)" class="done-btn">
+                                {{ task.completed ? "Undo" : "Done"}}
+                            </button>
+
+                            <button @click="deleteTask(task)" class="delete-btn">
+                                Delete
+                            </button>
+                        </div>
+                    </li>
+                </ul>
+            </transition-griup>
+        </div>
+    </div>
+    <script src="todolist.js"></script>
+</body>
+
+</html>
